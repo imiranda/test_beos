@@ -37,8 +37,6 @@ php artisan serve
 php artisan test
 ```
 
-**Resultado:** 12 tests, 86 assertions ✓
-
 ## Documentación
 
 ### Swagger UI
@@ -48,12 +46,6 @@ Interfaz interactiva: http://localhost:8000/api/documentation
 - **Postman:** `postman_collection.json`
 - **Insomnia:** `insomnia_collection.json`
 
-### Documentación Detallada
-Ver [API_DOCUMENTATION.md](API_DOCUMENTATION.md) para:
-- Detalles de cada endpoint
-- Ejemplos de requests/responses
-- Validaciones y errores
-- Ejemplos con cURL
 
 ## Endpoints
 
@@ -96,17 +88,17 @@ database/
 
 ## Características Implementadas
 
-- ✓ CRUD completo de productos
-- ✓ Gestión de precios multi-divisa
-- ✓ Validación con Form Requests
-- ✓ Transformación con API Resources
-- ✓ Soft Deletes
-- ✓ Paginación
-- ✓ Filtros y búsqueda
-- ✓ Eager loading (prevención N+1)
-- ✓ Transacciones de BD
-- ✓ Manejo de errores
-- ✓ Testing completo
+- CRUD completo de productos
+- Gestión de precios multi-divisa
+- Validación con Form Requests
+- Transformación con API Resources
+- Soft Deletes
+- Paginación
+- Filtros y búsqueda
+- Eager loading (prevención N+1)
+- Transacciones de BD
+- Manejo de errores
+-  Testing completo
 
 ## Base de Datos
 
@@ -138,5 +130,3 @@ Eager loading en las relaciones para prevenir el problema N+1 de consultas.
 - Foreign key constraints
 
 ---
-
-*Prueba técnica - Senior Backend Developer*
