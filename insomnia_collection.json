@@ -1,0 +1,295 @@
+{
+	"_type": "export",
+	"__export_format": 4,
+	"__export_date": "2024-01-06T00:00:00.000Z",
+	"__export_source": "insomnia.desktop.app:v2023.5.0",
+	"resources": [
+		{
+			"_id": "req_list_products",
+			"parentId": "fld_products",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products?per_page=15",
+			"name": "List Products",
+			"description": "Obtener lista paginada de productos",
+			"method": "GET",
+			"body": {},
+			"parameters": [
+				{
+					"name": "per_page",
+					"value": "15",
+					"description": "Productos por página",
+					"disabled": false
+				},
+				{
+					"name": "search",
+					"value": "",
+					"description": "Buscar por nombre/descripción",
+					"disabled": true
+				},
+				{
+					"name": "currency_id",
+					"value": "",
+					"description": "Filtrar por divisa",
+					"disabled": true
+				}
+			],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704499200000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_create_product",
+			"parentId": "fld_products",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products",
+			"name": "Create Product",
+			"description": "Crear un nuevo producto",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"name\": \"MacBook Pro M3\",\n\t\"description\": \"Laptop profesional con chip M3, 16GB RAM, 1TB SSD\",\n\t\"price\": 2499.00,\n\t\"currency_id\": 1,\n\t\"tax_cost\": 250.00,\n\t\"manufacturing_cost\": 1500.00\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				},
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704499100000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_get_product",
+			"parentId": "fld_products",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products/1",
+			"name": "Get Product by ID",
+			"description": "Obtener detalles de un producto específico",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704499000000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_update_product",
+			"parentId": "fld_products",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products/1",
+			"name": "Update Product",
+			"description": "Actualizar un producto existente",
+			"method": "PUT",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"name\": \"MacBook Pro M3 (Actualizado)\",\n\t\"price\": 2399.00,\n\t\"tax_cost\": 240.00\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				},
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704498900000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_delete_product",
+			"parentId": "fld_products",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products/1",
+			"name": "Delete Product",
+			"description": "Eliminar un producto (soft delete)",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704498800000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_list_product_prices",
+			"parentId": "fld_product_prices",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products/1/prices",
+			"name": "List Product Prices",
+			"description": "Obtener todos los precios de un producto",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704498700000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "req_create_product_price",
+			"parentId": "fld_product_prices",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"url": "{{ _.base_url }}/api/products/1/prices",
+			"name": "Create Product Price",
+			"description": "Crear precio en una divisa para un producto",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"currency_id\": 2,\n\t\"price\": 2299.08\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				},
+				{
+					"name": "Accept",
+					"value": "application/json"
+				}
+			],
+			"authentication": {},
+			"metaSortKey": -1704498600000,
+			"isPrivate": false,
+			"settingStoreCookies": true,
+			"settingSendCookies": true,
+			"settingDisableRenderRequestBody": false,
+			"settingEncodeUrl": true,
+			"settingRebuildPath": true,
+			"settingFollowRedirects": "global",
+			"_type": "request"
+		},
+		{
+			"_id": "fld_products",
+			"parentId": "wrk_products_api",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"name": "Products",
+			"description": "Endpoints para gestión de productos",
+			"environment": {},
+			"environmentPropertyOrder": null,
+			"metaSortKey": -1704499200000,
+			"_type": "request_group"
+		},
+		{
+			"_id": "fld_product_prices",
+			"parentId": "wrk_products_api",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"name": "Product Prices",
+			"description": "Endpoints para gestión de precios",
+			"environment": {},
+			"environmentPropertyOrder": null,
+			"metaSortKey": -1704499100000,
+			"_type": "request_group"
+		},
+		{
+			"_id": "wrk_products_api",
+			"parentId": null,
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"name": "Products API - Laravel",
+			"description": "API RESTful para gestión de productos con soporte multi-divisa",
+			"scope": "collection",
+			"_type": "workspace"
+		},
+		{
+			"_id": "env_base",
+			"parentId": "wrk_products_api",
+			"modified": 1704499200000,
+			"created": 1704499200000,
+			"name": "Base Environment",
+			"data": {
+				"base_url": "http://localhost:8000"
+			},
+			"dataPropertyOrder": {
+				"&": ["base_url"]
+			},
+			"color": null,
+			"isPrivate": false,
+			"metaSortKey": 1704499200000,
+			"_type": "environment"
+		}
+	]
+}

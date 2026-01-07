@@ -1,0 +1,248 @@
+{
+	"info": {
+		"_postman_id": "products-api-collection",
+		"name": "Products API - Laravel",
+		"description": "Colección completa de endpoints para la API RESTful de gestión de productos con soporte multi-divisa",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "List Products",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products?per_page=15&search=&currency_id=",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "15",
+									"description": "Número de productos por página"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Buscar por nombre o descripción"
+								},
+								{
+									"key": "currency_id",
+									"value": "",
+									"description": "Filtrar por divisa"
+								}
+							]
+						},
+						"description": "Obtener lista paginada de productos con opción de filtros y búsqueda"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"MacBook Pro M3\",\n    \"description\": \"Laptop profesional con chip M3, 16GB RAM, 1TB SSD\",\n    \"price\": 2499.00,\n    \"currency_id\": 1,\n    \"tax_cost\": 250.00,\n    \"manufacturing_cost\": 1500.00\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"]
+						},
+						"description": "Crear un nuevo producto en el sistema"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Obtener detalles completos de un producto específico incluyendo sus precios en diferentes divisas"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"MacBook Pro M3 (Actualizado)\",\n    \"price\": 2399.00,\n    \"tax_cost\": 240.00\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Actualizar los datos de un producto existente. Todos los campos son opcionales."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1"]
+						},
+						"description": "Eliminar lógicamente un producto (soft delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gestión CRUD de productos"
+		},
+		{
+			"name": "Product Prices",
+			"item": [
+				{
+					"name": "List Product Prices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1", "prices"]
+						},
+						"description": "Obtener todos los precios de un producto en diferentes divisas"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product Price",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"currency_id\": 2,\n    \"price\": 2299.08\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/products/1/prices",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products", "1", "prices"]
+						},
+						"description": "Crear un nuevo precio para un producto en una divisa específica. No se permiten precios duplicados para la misma divisa."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gestión de precios de productos en diferentes divisas"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
