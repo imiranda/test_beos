@@ -24,10 +24,13 @@ DB_DATABASE=beos_20260106
 DB_USERNAME=root
 DB_PASSWORD=
 
-# 4. Ejecutar migraciones (creará la BD si no existe)
-php artisan migrate --seed
+# 4. Ejecutar migraciones (creará la BD si confirma con 'yes')
+php artisan migrate
 
-# 5. Iniciar servidor
+# 5. Ejecutar seeder
+php artisan db:seed
+
+# 6. Iniciar servidor
 php artisan serve
 ```
 
